@@ -1,0 +1,18 @@
+{
+  "name": "playlistbridge-api-tests",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Practical API feasibility tests for PlaylistBridge Pro",
+  "scripts": {
+    "test:spotify":     "node src/test-spotify.js",
+    "test:tidal":       "node src/test-tidal.js",
+    "test:youtube":     "node src/test-youtube.js",
+    "test:deezer":      "node src/test-deezer.js",
+    "test:soundcloud":  "node src/test-soundcloud.js",
+    "test:apple":       "node src/test-apple-music.js",
+    "test:all":         "node src/run-all.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}

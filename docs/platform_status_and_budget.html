@@ -1,0 +1,151 @@
+
+<style>
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);font-size:14px;color:var(--color-text-primary)}
+.section{margin-bottom:2rem}
+.section-title{font-size:13px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.75rem}
+.platform-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pcard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px 14px}
+.pcard.blocked{border-left:2px solid #E24B4A}
+.pcard.warn{border-left:2px solid #EF9F27}
+.pcard.ready{border-left:2px solid #639922}
+.pcard.defer{border-left:2px solid #5F5E5A}
+.pname{font-weight:500;font-size:13px;margin-bottom:3px}
+.pbadge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;margin-bottom:6px}
+.b-ready{background:var(--color-background-success);color:var(--color-text-success)}
+.b-warn{background:var(--color-background-warning);color:var(--color-text-warning)}
+.b-blocked{background:var(--color-background-danger);color:var(--color-text-danger)}
+.b-defer{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.pdetail{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.pdetail strong{color:var(--color-text-primary);font-weight:500}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:1.5rem 0}
+.budget-table{width:100%;border-collapse:collapse;font-size:13px}
+.budget-table th{text-align:left;font-weight:500;font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;padding:6px 10px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.budget-table td{padding:8px 10px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:top}
+.budget-table tr:last-child td{border-bottom:none}
+.budget-table .total td{font-weight:500;background:var(--color-background-secondary)}
+.phase-tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:3px;margin-right:4px}
+.ph1{background:#DFF2E8;color:#3B6D11}
+.ph2{background:#FFF8CC;color:#854F0B}
+.ph3{background:#FFE0E0;color:#A32D2D}
+.ai-box{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:14px;margin-bottom:1.5rem}
+.ai-row{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0;font-size:13px}
+.ai-row:not(:last-child){border-bottom:0.5px solid var(--color-border-tertiary)}
+.ai-label{color:var(--color-text-secondary)}
+.ai-val{font-weight:500}
+.highlight-box{background:var(--color-background-info);border:0.5px solid var(--color-border-info);border-radius:var(--border-radius-md);padding:12px 14px;margin-top:1rem;font-size:13px;color:var(--color-text-info)}
+.warn-box{background:var(--color-background-warning);border:0.5px solid var(--color-border-warning);border-radius:var(--border-radius-md);padding:12px 14px;margin-top:.75rem;font-size:13px;color:var(--color-text-warning)}
+.danger-box{background:var(--color-background-danger);border:0.5px solid var(--color-border-danger);border-radius:var(--border-radius-md);padding:12px 14px;margin-top:.75rem;font-size:13px;color:var(--color-text-danger)}
+</style>
+
+<h2 class="sr-only">PlaylistBridge Pro — platform status, AI tool costs, and phased budget for all 7 integrations</h2>
+
+<div class="section">
+  <div class="section-title">All 7 platforms — current status</div>
+  <div class="platform-grid">
+    <div class="pcard ready">
+      <div class="pname">TIDAL</div>
+      <span class="pbadge b-ready">✓ Phase 1 — ready now</span>
+      <div class="pdetail">Self-serve. OAuth 2.1. ISRC supported. Free. Register at developer.tidal.com — 5 min setup.</div>
+    </div>
+    <div class="pcard ready">
+      <div class="pname">YouTube Music</div>
+      <span class="pbadge b-ready">✓ Phase 1 — ready now</span>
+      <div class="pdetail">API key from Google Cloud. 10K units/day free. <strong>No ISRC</strong> — title + duration matching. Submit quota extension Day 1.</div>
+    </div>
+    <div class="pcard ready">
+      <div class="pname">Apple Music</div>
+      <span class="pbadge b-ready">✓ Phase 1 — ready now</span>
+      <div class="pdetail">Client already paid $99 Apple Dev. Create MusicKit key. Best ISRC support via <code>filter[isrc]</code>. Rate limit not published.</div>
+    </div>
+    <div class="pcard warn">
+      <div class="pname">Deezer</div>
+      <span class="pbadge b-warn">⚠ Phase 1 — geo-blocked for Suraj</span>
+      <div class="pdetail">API works. <strong>Geo-restricted from India</strong> — Frank must register the app from his location. Then hand credentials to Suraj. ISRC on <code>/track/{id}</code>.</div>
+    </div>
+    <div class="pcard warn">
+      <div class="pname">Spotify</div>
+      <span class="pbadge b-warn">⚠ Phase 2 — conditional</span>
+      <div class="pdetail">Dev mode = 5 users max. Extended quota requires <strong>registered business entity + 250K MAU</strong>. Feb 2026: search capped at 10 results/call. Apply after Phase 1 launch.</div>
+    </div>
+    <div class="pcard blocked">
+      <div class="pname">SoundCloud</div>
+      <span class="pbadge b-blocked">🔴 Phase 3 — legally restricted</span>
+      <div class="pdetail">Their ToS registration page <strong>explicitly names "playlist or library transfer services"</strong> as prohibited without written approval. Artist Pro ($99/yr) needed just to apply. High rejection risk.</div>
+    </div>
+    <div class="pcard blocked">
+      <div class="pname">Amazon Music</div>
+      <span class="pbadge b-blocked">🔴 Phase 3+ — closed beta</span>
+      <div class="pdetail">Official docs: "closed Beta, check back for updates." No self-serve. BD contact required. <strong>Cannot be integrated regardless of budget</strong> until Amazon opens access.</div>
+    </div>
+  </div>
+
+  <div class="danger-box">
+    <strong>Key reality:</strong> Frank wants "all integrations" but Amazon Music and SoundCloud are <strong>not a budget problem</strong> — they're external policy blockers. No amount of money unlocks them faster. They need to be communicated as Phase 3 conditional items, not deliverables.
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="section-title">AI coding tool costs — what to factor in</div>
+  <div class="ai-box">
+    <div class="ai-row"><span class="ai-label">Claude Code Max plan</span><span class="ai-val">~$100/month</span></div>
+    <div class="ai-row"><span class="ai-label">Development period (3 months Phase 1)</span><span class="ai-val">$300 total</span></div>
+    <div class="ai-row"><span class="ai-label">Antigravity / Gemini Pro (Frank's 3 accounts)</span><span class="ai-val">$0 — Frank already pays</span></div>
+    <div class="ai-row"><span class="ai-label">Speed gain (Suraj as orchestrator, AI writes code)</span><span class="ai-val">~50% faster delivery</span></div>
+    <div class="ai-row"><span class="ai-label">Who pays Claude Code?</span><span class="ai-val">Absorbed into fixed price OR Frank pays separately</span></div>
+  </div>
+  <div class="highlight-box">
+    With Claude Code + Antigravity running in parallel, a 12-week Phase 1 becomes roughly <strong>6–8 weeks of actual elapsed time</strong>. Suraj's role is architect + AI orchestrator + reviewer — not line-by-line coder. Fixed price reflects the deliverable, not hours.
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="section-title">Phased budget — all 7 platforms (realistic)</div>
+  <table class="budget-table" role="table" aria-label="Phased budget breakdown for all platforms">
+    <thead>
+      <tr><th>Item</th><th>Phase</th><th>Who pays</th><th>Cost</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Vercel Pro</strong> (12 months)</td><td><span class="phase-tag ph1">P1</span></td><td>Client</td><td>$240</td></tr>
+      <tr><td><strong>Supabase Pro</strong> (12 months)</td><td><span class="phase-tag ph1">P1</span></td><td>Client</td><td>$300</td></tr>
+      <tr><td>Domain + Cloudflare</td><td><span class="phase-tag ph1">P1</span></td><td>Client</td><td>$12</td></tr>
+      <tr><td>Apple Developer (already paid)</td><td><span class="phase-tag ph1">P1</span></td><td>Client ✓ done</td><td>$0</td></tr>
+      <tr><td><strong>Claude Code Max</strong> (3 months dev)</td><td><span class="phase-tag ph1">P1</span></td><td>Suraj / shared</td><td>$300</td></tr>
+      <tr><td><strong>Dev fee — Phase 1 MVP</strong> (TIDAL + YouTube + Apple + Deezer, engine, dashboard, Paystack)</td><td><span class="phase-tag ph1">P1</span></td><td>Client → Suraj</td><td>$3,500</td></tr>
+      <tr style="background:var(--color-background-secondary)"><td><strong>Phase 1 Total</strong></td><td></td><td></td><td><strong>$4,352</strong></td></tr>
+
+      <tr><td>Spotify Premium dev account (~10 mo)</td><td><span class="phase-tag ph2">P2</span></td><td>Client</td><td>$100</td></tr>
+      <tr><td><strong>Dev fee — Spotify integration</strong> + sync engine + admin panel</td><td><span class="phase-tag ph2">P2</span></td><td>Client → Suraj</td><td>$1,800</td></tr>
+      <tr style="background:var(--color-background-secondary)"><td><strong>Phase 2 Total (add-on)</strong></td><td></td><td></td><td><strong>$1,900</strong></td></tr>
+
+      <tr><td>SoundCloud Artist Pro subscription</td><td><span class="phase-tag ph3">P3</span></td><td>Client</td><td>$99/yr</td></tr>
+      <tr><td><strong>Dev fee — SoundCloud integration</strong> (if approved)</td><td><span class="phase-tag ph3">P3</span></td><td>Client → Suraj</td><td>$700</td></tr>
+      <tr><td><strong>Dev fee — Amazon Music</strong> (when beta opens)</td><td><span class="phase-tag ph3">P3</span></td><td>Client → Suraj</td><td>$600</td></tr>
+      <tr><td>Universal playlist links feature</td><td><span class="phase-tag ph3">P3</span></td><td>Client → Suraj</td><td>$400</td></tr>
+      <tr style="background:var(--color-background-secondary)"><td><strong>Phase 3 Total (conditional add-on)</strong></td><td></td><td></td><td><strong>~$1,799</strong></td></tr>
+
+      <tr class="total"><td><strong>Grand Total — All 7 platforms</strong></td><td></td><td></td><td><strong>~$8,051</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="divider">
+
+<div class="section">
+  <div class="section-title">Gap analysis — Frank's $3,000 vs full platform cost</div>
+  <div class="ai-box">
+    <div class="ai-row"><span class="ai-label">Frank's stated budget</span><span class="ai-val">$3,000</span></div>
+    <div class="ai-row"><span class="ai-label">Phase 1 MVP cost (realistic, with AI tools)</span><span class="ai-val">$4,352</span></div>
+    <div class="ai-row"><span class="ai-label">Budget gap for Phase 1 alone</span><span class="ai-val" style="color:var(--color-text-danger)">−$1,352</span></div>
+    <div class="ai-row"><span class="ai-label">Full all-platform cost</span><span class="ai-val">~$8,051</span></div>
+    <div class="ai-row"><span class="ai-label">Total gap vs Frank's budget</span><span class="ai-val" style="color:var(--color-text-danger)">−$5,051</span></div>
+  </div>
+  <div class="warn-box">
+    <strong>Negotiation point:</strong> Frank's $3,000 covers <strong>Phase 1 only if dev fee is reduced to $2,150</strong> (as in the budget MD). That is possible given AI tools but Suraj must be clear: this is a starting-price MVP, not the full platform. Full platform = additional ~$3,700 across Phases 2 and 3.
+  </div>
+</div>

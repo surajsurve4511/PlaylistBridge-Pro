@@ -1,0 +1,161 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .wrap { padding: 1.25rem 0; }
+  .section-title { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 1rem; }
+  .api-row { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 10px; background: var(--color-background-primary); }
+  .api-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .badge { font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 100px; }
+  .badge-ok { background: #EAF3DE; color: #3B6D11; }
+  .badge-warn { background: #FAEEDA; color: #854F0B; }
+  .badge-bad { background: #FCEBEB; color: #A32D2D; }
+  .api-name { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
+  .phase-tag { font-size: 11px; color: var(--color-text-secondary); margin-left: auto; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cell { padding: 8px 10px; border-radius: var(--border-radius-md); background: var(--color-background-secondary); }
+  .cell-label { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 3px; }
+  .cell-val { font-size: 13px; color: var(--color-text-primary); line-height: 1.5; }
+  .cell-val.warn { color: #854F0B; }
+  .cell-val.bad { color: #A32D2D; }
+  .cell-val.ok { color: #3B6D11; }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 1.5rem 0; }
+  .flag-row { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: var(--border-radius-md); margin-top: 8px; }
+  .flag-row.warn { background: #FAEEDA22; border: 0.5px solid #EF9F2744; }
+  .flag-row.bad  { background: #FCEBEB22; border: 0.5px solid #E24B4A44; }
+  .flag-row.ok   { background: #EAF3DE22; border: 0.5px solid #97C45944; }
+  .flag-icon { font-size: 14px; margin-top: 1px; flex-shrink: 0; }
+  .flag-text { font-size: 12px; line-height: 1.55; color: var(--color-text-primary); }
+  h2 { font-size: 16px; font-weight: 500; margin-bottom: 1.25rem; color: var(--color-text-primary); }
+</style>
+
+<div class="wrap">
+  <h2>API feasibility — verified from developer docs</h2>
+
+  <div class="api-row">
+    <div class="api-header">
+      <span class="badge badge-ok">Confirmed ready</span>
+      <span class="api-name">TIDAL</span>
+      <span class="phase-tag">Phase 1</span>
+    </div>
+    <div class="grid">
+      <div class="cell"><div class="cell-label">Access model</div><div class="cell-val">Self-serve, OAuth 2.1 + PKCE</div></div>
+      <div class="cell"><div class="cell-label">Cost</div><div class="cell-val ok">$0</div></div>
+      <div class="cell"><div class="cell-label">Dev mode quota</div><div class="cell-val warn">Strict (unpublished) — production needs Application Review</div></div>
+      <div class="cell"><div class="cell-label">Review timeline</div><div class="cell-val warn">~2–4 weeks, manual evaluation</div></div>
+    </div>
+    <div class="flag-row warn">
+      <span class="flag-icon">⚠</span>
+      <span class="flag-text">Application Review required before production scale. Not mentioned in proposal — factor into Week 1 timeline.</span>
+    </div>
+  </div>
+
+  <div class="api-row">
+    <div class="api-header">
+      <span class="badge badge-warn">Quota risk</span>
+      <span class="api-name">YouTube Music (Data API v3)</span>
+      <span class="phase-tag">Phase 1</span>
+    </div>
+    <div class="grid">
+      <div class="cell"><div class="cell-label">Default units/day</div><div class="cell-val">10,000 units (other endpoints)</div></div>
+      <div class="cell"><div class="cell-label">search.list cap</div><div class="cell-val bad">100 calls/day (separate pool)</div></div>
+      <div class="cell"><div class="cell-label">playlistItems.insert cost</div><div class="cell-val warn">50 units each → ~200 inserts/day</div></div>
+      <div class="cell"><div class="cell-label">Quota extension</div><div class="cell-val warn">Compliance Audit required, no guaranteed timeline</div></div>
+    </div>
+    <div class="flag-row bad">
+      <span class="flag-icon">🚨</span>
+      <span class="flag-text">Critical: 100 search.list calls/day is a hard cap in a separate pool from the 10K unit budget. At default quota, you can match only 100 songs per day. Apply for audit from Day 1.</span>
+    </div>
+  </div>
+
+  <div class="api-row">
+    <div class="api-header">
+      <span class="badge badge-ok">Confirmed ready</span>
+      <span class="api-name">Apple Music (MusicKit)</span>
+      <span class="phase-tag">Phase 1</span>
+    </div>
+    <div class="grid">
+      <div class="cell"><div class="cell-label">Access requirement</div><div class="cell-val">Apple Developer Program</div></div>
+      <div class="cell"><div class="cell-label">Annual cost</div><div class="cell-val warn">$99/year (client expense)</div></div>
+      <div class="cell"><div class="cell-label">Rate limits</div><div class="cell-val warn">Not published anywhere in official docs</div></div>
+      <div class="cell"><div class="cell-label">ISRC support</div><div class="cell-val ok">✓ Available via catalog</div></div>
+    </div>
+    <div class="flag-row warn">
+      <span class="flag-icon">⚠</span>
+      <span class="flag-text">Apple does not publish rate limit numbers. Confirmed by multiple official forum threads. Design the integration to handle 429s reactively.</span>
+    </div>
+  </div>
+
+  <div class="api-row">
+    <div class="api-header">
+      <span class="badge badge-warn">Legal review needed</span>
+      <span class="api-name">Deezer</span>
+      <span class="phase-tag">Phase 1</span>
+    </div>
+    <div class="grid">
+      <div class="cell"><div class="cell-label">Access model</div><div class="cell-val">Self-serve on login, $0</div></div>
+      <div class="cell"><div class="cell-label">Query quota</div><div class="cell-val warn">Exists — not published in public docs</div></div>
+      <div class="cell"><div class="cell-label">Whitelist for quota</div><div class="cell-val bad">Not possible without commercial agreement</div></div>
+      <div class="cell"><div class="cell-label">Commercial SaaS use</div><div class="cell-val bad">Requires partnership with Deezer</div></div>
+    </div>
+    <div class="flag-row bad">
+      <span class="flag-icon">🚨</span>
+      <span class="flag-text">Official support doc states: "Cannot be whitelisted to avoid API limitations, unless there is a commercial agreement." PlaylistBridge as a paid SaaS may need a formal Deezer partnership before going live with Deezer integration.</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="api-row">
+    <div class="api-header">
+      <span class="badge badge-bad">Criteria changed — re-assess</span>
+      <span class="api-name">Spotify</span>
+      <span class="phase-tag">Phase 2 (conditional)</span>
+    </div>
+    <div class="grid">
+      <div class="cell"><div class="cell-label">Dev mode users</div><div class="cell-val">5 max (Premium sub required for owner)</div></div>
+      <div class="cell"><div class="cell-label">Dev mode search limit</div><div class="cell-val warn">10 results/page (was 50)</div></div>
+      <div class="cell"><div class="cell-label">Extended quota criteria</div><div class="cell-val bad">Changed May 2025 — "250K MAU" is outdated</div></div>
+      <div class="cell"><div class="cell-label">Batch endpoints</div><div class="cell-val bad">Removed (Feb 2026) — individual calls only</div></div>
+    </div>
+    <div class="flag-row bad">
+      <span class="flag-icon">🚨</span>
+      <span class="flag-text">Proposal says "250K MAU required for extended quota" — this criterion was replaced in May 2025. New standard: "established, scalable, and impactful use cases that promote artists and creator discovery." Playlist migration does not clearly fit. Approval is discretionary, no timeline guaranteed.</span>
+    </div>
+    <div class="flag-row warn">
+      <span class="flag-icon">⚠</span>
+      <span class="flag-text">Feb 2026 changes also removed batch endpoints and renamed playlist track routes (/tracks → /items). Architecture must use individual calls.</span>
+    </div>
+  </div>
+
+  <div class="api-row">
+    <div class="api-header">
+      <span class="badge badge-warn">Process changed</span>
+      <span class="api-name">SoundCloud</span>
+      <span class="phase-tag">Phase 3</span>
+    </div>
+    <div class="grid">
+      <div class="cell"><div class="cell-label">Access requirement</div><div class="cell-val warn">Artist Pro subscription now required first</div></div>
+      <div class="cell"><div class="cell-label">Play stream limit</div><div class="cell-val">15,000 per 24h per client_id</div></div>
+      <div class="cell"><div class="cell-label">Global aggregate limit</div><div class="cell-val ok">Not currently enforced</div></div>
+      <div class="cell"><div class="cell-label">Commercial use</div><div class="cell-val warn">Narrow — needs legal review for this use case</div></div>
+    </div>
+    <div class="flag-row warn">
+      <span class="flag-icon">⚠</span>
+      <span class="flag-text">SoundCloud now requires Artist Pro subscription to register apps — not just an open review form. This adds a subscription cost to the pre-build checklist.</span>
+    </div>
+  </div>
+
+  <div class="api-row">
+    <div class="api-header">
+      <span class="badge badge-bad">No public API</span>
+      <span class="api-name">Amazon Music</span>
+      <span class="phase-tag">Phase 3+</span>
+    </div>
+    <div class="grid">
+      <div class="cell"><div class="cell-label">Status</div><div class="cell-val bad">Closed beta, no public docs</div></div>
+      <div class="cell"><div class="cell-label">Access</div><div class="cell-val bad">Business development contact required</div></div>
+    </div>
+  </div>
+
+</div>

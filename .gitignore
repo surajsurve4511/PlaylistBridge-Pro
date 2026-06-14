@@ -14,6 +14,9 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Private documents (never push to remote)
+proposals/internal/
+
 # Build
 dist/
 .next/

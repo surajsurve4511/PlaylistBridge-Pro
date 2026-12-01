@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use PlaylistBridge Pro (Music Sync) in your audio/media tooling or research, please cite it using the metadata below."
+title: "PlaylistBridge Pro: Cross-Platform Music Playlist Transfer Engine (TIDAL, YouTube Music, Apple Music, Deezer, Spotify)"
+version: 0.1.0
+date-released: 2026-12-01
+authors:
+  - family-names: "Surve"
+    given-names: "Suraj Prakash"
+    alias: "surajsurve4511"
+repository-code: "https://github.com/surajsurve4511/PlaylistBridge-Pro"
+url: "https://github.com/surajsurve4511/PlaylistBridge-Pro"
+license: "AGPL-3.0-or-later"
+keywords:
+  - playlist-transfer
+  - music-sync
+  - tidal
+  - youtube-music
+  - apple-music
+  - spotify
+  - nextjs
+  - supabase

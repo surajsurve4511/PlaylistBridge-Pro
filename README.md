@@ -1,4 +1,17 @@
-# PlaylistBridge Pro
+# PlaylistBridge Pro — Free Open-Source Cross-Platform Playlist Transfer Engine
+
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPLv3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+[![Stack: Next.js 15 + Supabase](https://img.shields.io/badge/Stack-Next.js%2015%20%7C%20Supabase-blue.svg)](playlistbridge/)
+
+![PlaylistBridge Pro Architecture](docs/architecture.png)
+
+> **Free, open-source cross-platform playlist transfer engine** for migrating music libraries across **TIDAL, YouTube Music, Apple Music, Deezer, and Spotify**—eliminating recurring subscription paywalls.
+
+- **License:** `AGPL-3.0-or-later` ([LICENSE](LICENSE)) | **Cite:** [CITATION.cff](CITATION.cff) | **Contribute:** [CONTRIBUTING.md](CONTRIBUTING.md)
+- **Commercial Licensing:** Contact **Suraj Prakash Surve** (`@surajsurve4511` / [surajsurve4511.github.io](https://surajsurve4511.github.io))
+- **Tags:** `#playlist-transfer` `#music-sync` `#tidal` `#youtube-music` `#apple-music` `#spotify` `#nextjs` `#supabase` `#open-source`
+
+---
 
 Cross-platform playlist transfer engine. Move playlists between TIDAL, YouTube Music, Apple Music, Deezer, Spotify, SoundCloud, and Amazon Music.
 
